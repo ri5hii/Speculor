@@ -1,5 +1,7 @@
 import { errorCard } from "@/errors";
-import { fetchMiniMetric, githubStats } from "@/github";
+import { /*fetchMiniMetric, */ githubStats } from "@/github";
+import { statsMini, langMini } from "@/cards/mini-badge";
+import { getLanguageIcon } from "@/icons/icons";
 import { formatNumber } from "@/utils";
 
 const mockMetricValues: githubStats = {
@@ -11,6 +13,14 @@ const mockMetricValues: githubStats = {
   followers: 156,
   rank: 0,
 }
+const mockMetricFields: Record<string, keyof githubStats> = {
+  stars: "totalStars",
+  commits: "totalCommits",
+  prs: "totalPRs",
+  issues: "totalIssues",
+  followers: "followers",
+  contributions: "totalContributions",
+};
 
 export async function handleMini(params: URLSearchParams): Promise<Response> {
   const type = params.get("type");
@@ -43,7 +53,14 @@ function serveGithubStat(params: URLSearchParams): Response {
     });
   }
 
-  const value = mockMetricValues[metric] //await fetchMiniMetric(username, metric);
+  const field = mockMetricFields[metric];
+  if (!field) {
+    return new Response(errorCard("Unknown metric."), {
+      headers: { "Content-Type": "image/svg+xml" },
+    });
+  }
+
+  const value = mockMetricValues[field] //await fetchMiniMetric(username, metric);
   if (value === undefined) {
     return new Response(errorCard("Unknown metric."), {
       headers: { "Content-Type": "image/svg+xml" },
@@ -74,7 +91,7 @@ function serveLabel(params: URLSearchParams): Response {
   }
 
   const color = params.get("color") ?? undefined;
-  return Response(langMini(lang, icon, { color }). {
+  return new Response(langMini(icon, { color }), {
     headers: { "Content-Type": "image/svg+xml" },
   });
 }

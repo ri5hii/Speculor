@@ -12,6 +12,8 @@ export function parseOptions(raw: string | null): Map<string, string> {
     if (index === -1) {
       if (lastKey) {
         options.set(lastKey, `${options.get(lastKey)},${token}`);
+      } else {
+        options.set("type", token);
       }
       continue;
     }

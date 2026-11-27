@@ -13,6 +13,7 @@
     "typescript": "^6.0.3"
   },
   "dependencies": {
-    "@octokit/graphql": "^7.0.0"
+    "@octokit/graphql": "^7.0.0",
+    "simple-icons": "^16.38.1"
   }
 }
