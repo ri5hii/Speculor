@@ -1,26 +1,8 @@
 import { errorCard } from "@/errors";
-import { /*fetchMiniMetric, */ githubStats } from "@/github";
+import { fetchMiniMetric } from "@/github";
 import { statsMini, langMini } from "@/cards/mini-badge";
 import { getLanguageIcon } from "@/icons/icons";
 import { formatNumber } from "@/utils";
-
-const mockMetricValues: githubStats = {
-  totalStars: 1234,
-  totalCommits: 5678,
-  totalPRs: 89,
-  totalIssues: 23,
-  totalContributions: 2400,
-  followers: 156,
-  rank: 0,
-}
-const mockMetricFields: Record<string, keyof githubStats> = {
-  stars: "totalStars",
-  commits: "totalCommits",
-  prs: "totalPRs",
-  issues: "totalIssues",
-  followers: "followers",
-  contributions: "totalContributions",
-};
 
 export async function handleMini(params: URLSearchParams): Promise<Response> {
   const type = params.get("type");
@@ -38,7 +20,7 @@ export async function handleMini(params: URLSearchParams): Promise<Response> {
   });
 }
 
-function serveGithubStat(params: URLSearchParams): Response {
+async function serveGithubStat(params: URLSearchParams): Promise<Response> {
   const username = params.get("username");
   if (!username) {
     return new Response(errorCard("Username is required."), {
@@ -53,14 +35,14 @@ function serveGithubStat(params: URLSearchParams): Response {
     });
   }
 
-  const field = mockMetricFields[metric];
+  const field = fetchMiniMetric(username, metric);
   if (!field) {
     return new Response(errorCard("Unknown metric."), {
       headers: { "Content-Type": "image/svg+xml" },
     });
   }
 
-  const value = mockMetricValues[field] //await fetchMiniMetric(username, metric);
+  const value = await fetchMiniMetric(username, metric);
   if (value === undefined) {
     return new Response(errorCard("Unknown metric."), {
       headers: { "Content-Type": "image/svg+xml" },

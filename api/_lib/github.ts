@@ -1,12 +1,30 @@
 import { graphql } from "@octokit/graphql";
 
-const githubToken = process.env.GITHUB_TOKEN;
+const githubTokens = [
+  process.env.GITHUB_TOKEN_1,
+  process.env.GITHUB_TOKEN_2,
+  process.env.GITHUB_TOKEN_3,
+  process.env.GITHUB_TOKEN_4,
+  process.env.GITHUB_TOKEN_5,
+];
 
-const graphQL = graphql.defaults({
-  headers: {
-    ...(githubToken ? { authorization: `token ${githubToken}` } : {}),
-  },
-});
+let tokenIndex = 0;
+
+function getToken(): string | undefined {
+  if (githubTokens.length === 0) {
+    return undefined;
+  }
+  const token = githubTokens[tokenIndex % githubTokens.length];
+  tokenIndex++;
+  return token;
+}
+
+const graphQL = (token?: string) =>
+  graphql.defaults({
+    headers: {
+      ...(token ? { authorization: `token ${token}` } : {}),
+    },
+  });
 
 export interface githubStats {
   totalCommits: number;
@@ -25,10 +43,13 @@ const statsQuery = `
         contributionCalendar {
           totalContributions
         }
-      commitContributions {
-        totalCount
+        commitContributionsByRepository {
+          contributions {
+            totalCount
+          }
+        }
       }
-      repositories(ownerAffiliations: OWNER, isFork: false, first: 100) {
+        repositories(ownerAffiliations: OWNER, isFork: false, first: 100) {
         edges {
           node {
             stargazerCount
@@ -48,9 +69,11 @@ interface statsResponse {
       contributionCalendar: {
         totalContributions: number;
       };
-      commitContributions: {
-        totalCount: number;
-      };
+      commitContributionsByRepository: Array<{
+        contributions: {
+          totalCount: number;
+        };
+      }>;
     };
     repositories: {
       edges: Array<{
@@ -66,13 +89,16 @@ interface statsResponse {
 }
 
 export async function fetchStats(username: string): Promise<githubStats | null> {
+  const token = getToken();
+
   try {
-    const data = await graphQL<statsResponse>(statsQuery, { username });
+    const data = await graphQL(token)<statsResponse>(statsQuery, { username });
+
     const totalStars = data.user.repositories.edges.reduce(
       (sum, edge) => sum + edge.node.stargazerCount, 0
     );
 
-    const totalCommits = data.user.contributionsCollection.commitContributions.totalCount;
+    const totalCommits = data.user.contributionsCollection.commitContributionsByRepository.reduce((sum, repo) => sum + repo.contributions.totalCount, 0);
 
     const totalContributions = data.user.contributionsCollection.contributionCalendar.totalContributions;
 
@@ -137,8 +163,10 @@ const langQuery = `
 export type LanguageMap = Map<string, number>;
 
 export async function fetchLanguages(username: string): Promise<LanguageMap | null> {
+  const token = getToken();
+
   try {
-    const data = await graphQL<langsResponse>(langQuery, { username });
+    const data = await graphQL(token)<langsResponse>(langQuery, { username });
 
     const repoEdges = data.user.repositories.edges;
 
@@ -163,11 +191,11 @@ interface miniResponse {
 
 }
 
-export async function fetchMiniMetric(username: string, metric: string): Promise<number | null> {
+export async function fetchMiniMetric(username: string, metric: string): Promise<number | undefined> {
   try {
     const stats = await fetchStats(username);
     if (!stats) {
-      return null;
+      return undefined;
     }
     switch (metric) {
       case "stars":
@@ -183,11 +211,11 @@ export async function fetchMiniMetric(username: string, metric: string): Promise
       case "contributions":
         return stats.totalContributions;
       default:
-        return null;
+        return undefined;
     }
   } catch (error) {
     console.error(`Failed to fetch stats for "${username}"`, error);
-    return null;
+    return undefined;
   }
 }
 

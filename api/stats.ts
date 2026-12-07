@@ -1,16 +1,6 @@
 import { statsCard } from "@/cards/stats-card";
 import { errorCard } from "@/errors";
-import { githubStats } from "@/github";
-
-const mockData: githubStats = {
-  totalStars: 1234,
-  totalCommits: 5678,
-  totalPRs: 89,
-  totalIssues: 23,
-  totalContributions: 2400,
-  followers: 156,
-  rank: 0,
-};
+import { fetchStats } from "@/github";
 
 export async function handleStatsCard(params: URLSearchParams): Promise<Response> {
   const username = params.get("username");
@@ -25,7 +15,7 @@ export async function handleStatsCard(params: URLSearchParams): Promise<Response
   const hideTitle = params.get("hideTitle") == "true";
   const borderRadius = Number(params.get("borderRadius")) || 4.5;
 
-  const data = mockData; //await fetchStats(username);
+  const data = await fetchStats(username);
   if (!data) {
     return new Response(errorCard("User not found."), {
       headers: { "Content-Type": "image/svg+xml" },
