@@ -9,12 +9,11 @@
     "test": "bun test"
   },
   "devDependencies": {
-    "bun-types": "^1.1.0",
-    "typescript": "^6.0.3"
+    "bun-types": "^1.4.5",
+    "typescript": "^7.0.2"
   },
   "dependencies": {
-    "@octokit/graphql": "^7.0.0",
-    "simple-icons": "^16.38.1"
+    "@octokit/graphql": "^9.0.6",
+    "simple-icons": "^16.40.0"
   }
 }
-
