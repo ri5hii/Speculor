@@ -1,5 +1,5 @@
-import { langPercentObj } from "@/langUtils";
-import { escapeXML } from "@/utils";
+import { langPercentObj } from "../langUtils";
+import { escapeXML } from "../utils";
 
 interface langCardOptions {
   hide: string[];

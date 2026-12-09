@@ -1,7 +1,7 @@
-import { topLangsCard } from "@/cards/langs-card";
-import { errorCard } from "@/errors";
-import { fetchLanguages } from "@/github";
-import { filterTopLang } from "@/langUtils";
+import { topLangsCard } from "./_lib/cards/langs-card";
+import { errorCard } from "./_lib/errors";
+import { fetchLanguages } from "./_lib/github";
+import { filterTopLang } from "./_lib/langUtils";
 
 export async function handleTopLangs(params: URLSearchParams): Promise<Response> {
   const username = params.get("username");

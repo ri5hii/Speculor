@@ -1,8 +1,8 @@
-import { errorCard } from "@/errors";
-import { fetchMiniMetric } from "@/github";
-import { statsMini, langMini } from "@/cards/mini-badge";
-import { getLanguageIcon } from "@/icons/icons";
-import { formatNumber } from "@/utils";
+import { errorCard } from "./_lib/errors";
+import { fetchMiniMetric } from "./_lib/github";
+import { statsMini, langMini } from "./_lib/cards/mini-badge";
+import { getLanguageIcon } from "./_lib/icons/icons";
+import { formatNumber } from "./_lib/utils";
 
 export async function handleMini(params: URLSearchParams): Promise<Response> {
   const type = params.get("type");
@@ -31,13 +31,6 @@ async function serveGithubStat(params: URLSearchParams): Promise<Response> {
   const metric = params.get("metric");
   if (!metric) {
     return new Response(errorCard("Metric is required."), {
-      headers: { "Content-Type": "image/svg+xml" },
-    });
-  }
-
-  const field = fetchMiniMetric(username, metric);
-  if (!field) {
-    return new Response(errorCard("Unknown metric."), {
       headers: { "Content-Type": "image/svg+xml" },
     });
   }

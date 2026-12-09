@@ -1,6 +1,6 @@
-import { statsCard } from "@/cards/stats-card";
-import { errorCard } from "@/errors";
-import { fetchStats } from "@/github";
+import { statsCard } from "./_lib/cards/stats-card";
+import { errorCard } from "./_lib/errors";
+import { fetchStats } from "./_lib/github";
 
 export async function handleStatsCard(params: URLSearchParams): Promise<Response> {
   const username = params.get("username");

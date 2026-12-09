@@ -6,7 +6,7 @@ const githubTokens = [
   process.env.GITHUB_TOKEN_3,
   process.env.GITHUB_TOKEN_4,
   process.env.GITHUB_TOKEN_5,
-];
+].filter((token): token is string => Boolean(token));
 
 let tokenIndex = 0;
 

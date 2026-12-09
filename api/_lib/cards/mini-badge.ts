@@ -1,5 +1,5 @@
-import { escapeXML, measureText } from "@/utils";
-import { LanguageIcon } from "@/icons/icons";
+import { escapeXML, measureText } from "../utils";
+import { LanguageIcon } from "../icons/icons";
 
 interface miniBadgeOptions {
   color?: string;

@@ -1,7 +1,7 @@
 import { LanguageMap } from "./github";
 import { getLanguageIcon } from "./icons/icons";
 
-interface langPercentObj {
+export interface langPercentObj {
   name: string;
   color: string;
   size: number;

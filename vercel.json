@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "bunVersion": "1.4.x",
+  "installCommand": "bun install",
+  "buildCommand": "echo \"no build step required\"",
+  "outputDirectory": "public"
+}

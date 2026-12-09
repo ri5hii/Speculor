@@ -1,6 +1,6 @@
-import { githubStats } from "@/github";
-import { flexLayout } from "@/utils";
-import { calculateCircleProgress, calculateRank, createStatLine, filterStats } from "@/statsUtils";
+import { githubStats } from "../github";
+import { flexLayout } from "../utils";
+import { calculateCircleProgress, calculateRank, createStatLine, filterStats } from "../statsUtils";
 
 interface statCardOptions {
   hide: string[];
