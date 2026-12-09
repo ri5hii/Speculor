@@ -13,10 +13,7 @@
     "declaration": true,
     "sourceMap": true,
     "outDir": "./dist",
-    "rootDir": ".",
-    "paths": {
-      "@/*": ["./api/_lib/*"]
-    }
+    "rootDir": "."
   },
   "include": ["api/**/*.ts", "tests/**/*.ts"],
   "exclude": ["node_modules", "dist"]
